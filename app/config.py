@@ -6,7 +6,7 @@ load_dotenv(BASE_DIR / '.env')
 class Settings:
     APP_NAME = "Autonomous Github PR Code Reviewer"
     APP_ENV = os.getenv("APP_ENV", "development")
-    GIHUB_TOKEN = os.getenv("GITHUB_TOKEN","")
+    GITHUB_TOKEN = os.getenv("GITHUB_TOKEN","")
     GITHUB_WEBHOOK_SECRET : str = os.getenv("GITHUB_WEBHOOK_SECRET", "")
     LITELLM_MODEL : str = os.getenv("LITELLM_MODEL", "ollama/llama3.2")
     LITELLM_API_BASE :str = os.getenv("LITELLM_API_BASE", "http://localhost:11434")
