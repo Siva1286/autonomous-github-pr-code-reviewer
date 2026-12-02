@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -40,10 +41,21 @@ async def home():
     return {
         "message": "Autonomous GitHub PR Code Reviewer is running!"
     }
+=======
+# app/main.py
+
+from fastapi import FastAPI
+from app.api.webhooks import router as webhook_router
+from app.config import settings
+
+app = FastAPI(title=settings.APP_NAME)
+app.include_router(webhook_router)
+>>>>>>> origin/main
 
 
 @app.get("/health")
 async def health_check():
+<<<<<<< HEAD
     return {
         "status": "healthy",
         "service": "GitHub PR Code Reviewer"
@@ -77,3 +89,6 @@ async def review_pull_request(request: ReviewRequest):
             status_code=500,
             detail=f"Pull Request review failed: {str(exc)}"
         )
+=======
+    return {"status": "ok", "app": settings.APP_NAME}
+>>>>>>> origin/main
